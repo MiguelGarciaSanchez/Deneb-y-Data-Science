@@ -1,0 +1,247 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "ae5b998df497cb1b3f09",
+  "position": {
+    "x": 51.111111111111107,
+    "y": 48.888888888888886,
+    "z": 0,
+    "height": 498.88888888888886,
+    "width": 988.88888888888891
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bayes"
+                    }
+                  },
+                  "Property": "theta"
+                }
+              },
+              "queryRef": "Sheet1.theta",
+              "nativeQueryRef": "theta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bayes"
+                    }
+                  },
+                  "Property": "prior_density"
+                }
+              },
+              "queryRef": "Sheet1.prior_density",
+              "nativeQueryRef": "prior_density"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bayes"
+                    }
+                  },
+                  "Property": "posterior_density"
+                }
+              },
+              "queryRef": "Sheet1.posterior_density",
+              "nativeQueryRef": "posterior_density"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bayes"
+                    }
+                  },
+                  "Property": "proporcion_observada"
+                }
+              },
+              "queryRef": "Sheet1.proporcion_observada",
+              "nativeQueryRef": "proporcion_observada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bayes"
+                    }
+                  },
+                  "Property": "ic_95_inf"
+                }
+              },
+              "queryRef": "Bayes.ic_95_inf",
+              "nativeQueryRef": "ic_95_inf"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bayes"
+                    }
+                  },
+                  "Property": "ic_95_sup"
+                }
+              },
+              "queryRef": "Bayes.ic_95_sup",
+              "nativeQueryRef": "ic_95_sup"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "480.88888888888886D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "970.8888888888889D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"title\": {\n    \"text\": \"Distribuciones Prior y Posterior\",\n    \"fontSize\": 15\n  },\n  \"data\": {\"name\": \"dataset\"},\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeWidth\": 3,\n        \"strokeDash\": [6, 4],\n        \"opacity\": 0.8\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"theta\",\n          \"type\": \"quantitative\",\n          \"title\": \"Probabilidad de cara (θ)\",\n          \"scale\": {\"domain\": [0, 1]},\n          \"axis\":{\"labelFontSize\":14,\n            \"titleFontSize\":16}\n        },\n        \"y\": {\n          \"field\": \"prior_density\",\n          \"type\": \"quantitative\",\n          \"title\": \"Densidad de probabilidad\",\n          \"axis\":{\"labelFontSize\":14,\n            \"titleFontSize\":16}\n        },\n        \"color\":{\"value\":\"red\"}\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"line\",\n        \"strokeWidth\": 3,\n        \"opacity\": 0.8\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"theta\",\n          \"type\": \"quantitative\"\n        },\n        \"y\": {\n          \"field\": \"posterior_density\",\n          \"type\": \"quantitative\"\n        },\n        \"color\":{\"value\":\"blue\"}\n      }\n    },\n\n    {\n  \"mark\": {\n    \"type\": \"area\"\n  }\n  ,\n  \"transform\": [\n    {\n      \"filter\": \"datum.theta >= datum.ic_95_inf && datum.theta <= datum.ic_95_sup\"\n    }\n  ],\n  \"encoding\": {\n    \"x\": {\"field\": \"theta\", \"type\": \"quantitative\"},\n    \"y\": {\"field\": \"posterior_density\", \"type\": \"quantitative\"},\n    \"color\":{\"value\":\"#fff55e\"}\n    }\n    }\n    ,\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 2,\n        \"strokeDash\": [4, 4]\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"proporcion_observada\",\n          \"type\": \"quantitative\"\n        },\n        \"color\": {\n          \"datum\": \"Proporción observada\",\n          \"scale\": {\n            \"domain\": [\"Prior\", \"Posterior\", \"ICF_95\",\"Proporción observada\"],\n            \"range\": [\"red\", \"blue\", \"#fff55e\",\"green\"]\n          }\n        }\n      }\n    }\n  ],\n  \"config\": {\n    \"legend\": {\n      \"labelColor\": \"black\",\n      \"titleColor\": \"black\",\n      \"labelFontSize\":15\n    }\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.20250803#4ad6eb9'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "1a927368d5ddb4cc71c9",
+  "position": {
+    "x": 52.777777777777779,
+    "y": 47.222222222222221,
+    "z": 0,
+    "height": 530.55555555555554,
+    "width": 702.77777777777783
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "Column1"
+                }
+              },
+              "queryRef": "Sheet1 (2).Column1",
+              "nativeQueryRef": "Column1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "Sheet1 (2).id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "comunidad"
+                }
+              },
+              "queryRef": "Sheet1 (2).comunidad",
+              "nativeQueryRef": "comunidad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "Sheet1 (2).source",
+              "nativeQueryRef": "source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "target"
+                }
+              },
+              "queryRef": "Sheet1 (2).target",
+              "nativeQueryRef": "target"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "tipo"
+                }
+              },
+              "queryRef": "Sheet1 (2).tipo",
+              "nativeQueryRef": "tipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "x"
+                }
+              },
+              "queryRef": "Sheet1 (2).x",
+              "nativeQueryRef": "x"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grafo"
+                    }
+                  },
+                  "Property": "y"
+                }
+              },
+              "queryRef": "Sheet1 (2).y",
+              "nativeQueryRef": "y"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "510.55555555555554D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "682.7777777777778D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega/v5.json\",\n  \"width\": 600,\n  \"height\": 400,\n  \"autosize\": \"fit\",\n  \"data\": [\n    {\n      \"name\": \"dataset\"\n    },\n    {\n      \"name\": \"nodes\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.tipo == ''nodo''\"\n        }\n      ]\n    },\n    {\n      \"name\": \"edges\",\n      \"source\": \"dataset\",\n      \"transform\": [\n        {\n          \"type\": \"filter\",\n          \"expr\": \"datum.tipo == ''arista''\"\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"nodes\",\n          \"key\": \"id\",\n          \"fields\": [\"source\"],\n          \"as\": [\"sourceNode\"]\n        },\n        {\n          \"type\": \"lookup\",\n          \"from\": \"nodes\",\n          \"key\": \"id\",\n          \"fields\": [\"target\"],\n          \"as\": [\"targetNode\"]\n        }\n      ]\n    }\n  ],\n  \"signals\": [\n    {\n      \"name\": \"nodeSize\",\n      \"value\": 500,\n      \"bind\": {\"input\": \"range\", \"min\": 500, \"max\": 800, \"step\": 50}\n    },\n    {\n      \"name\": \"strokeWidth\",\n      \"value\": 1.5,\n      \"bind\": {\"input\": \"range\", \"min\": 0.5, \"max\": 2, \"step\": 0.5}\n    }\n  ],\n  \"scales\": [\n    {\n      \"name\": \"colorScale\",\n      \"type\": \"ordinal\",\n      \"domain\": {\"data\": \"nodes\", \"field\": \"comunidad\"},\n      \"range\": {\"scheme\": \"category10\"}\n    },\n    {\n      \"name\": \"xScale\",\n      \"type\": \"linear\",\n      \"domain\": {\"data\": \"nodes\", \"field\": \"x\"},\n      \"range\": [0, {\"signal\": \"width\"}],\n      \"nice\": true,\n      \"zero\": false\n    },\n    {\n      \"name\": \"yScale\",\n      \"type\": \"linear\",\n      \"domain\": {\"data\": \"nodes\", \"field\": \"y\"},\n      \"range\": [{\"signal\": \"height\"}, 0],\n      \"nice\": true,\n      \"zero\": false\n    }\n  ],\n  \"marks\": [\n    {\n      \"type\": \"rule\",\n      \"from\": {\"data\": \"edges\"},\n      \"encode\": {\n        \"enter\": {\n          \"stroke\": {\"value\": \"black\"},\n          \"strokeWidth\": {\"signal\": \"strokeWidth\"}\n        },\n        \"update\": {\n          \"x\": {\"scale\": \"xScale\", \"signal\": \"datum.sourceNode.x\"},\n          \"y\": {\"scale\": \"yScale\", \"signal\": \"datum.sourceNode.y\"},\n          \"x2\": {\"scale\": \"xScale\", \"signal\": \"datum.targetNode.x\"},\n          \"y2\": {\"scale\": \"yScale\", \"signal\": \"datum.targetNode.y\"},\n          \"strokeWidth\": {\"signal\": \"strokeWidth\"}\n        }\n      }\n    },\n    {\n      \"type\": \"symbol\",\n      \"from\": {\"data\": \"nodes\"},\n      \"encode\": {\n        \"enter\": {\n          \"fill\": {\"scale\": \"colorScale\", \"field\": \"comunidad\"},\n          \"stroke\": {\"value\": \"white\"},\n          \"strokeWidth\": {\"value\": 2}\n        },\n        \"update\": {\n          \"x\": {\"scale\": \"xScale\", \"field\": \"x\"},\n          \"y\": {\"scale\": \"yScale\", \"field\": \"y\"},\n          \"size\": {\"signal\": \"nodeSize\"},\n          \"tooltip\": {\n            \"signal\": \"{''Nodo'': datum.id, ''Comunidad'': datum.comunidad}\"\n          }\n        }\n      }\n    },\n    {\n      \"type\": \"text\",\n      \"from\": {\"data\": \"nodes\"},\n      \"encode\": {\n        \"enter\": {\n          \"fill\": {\"value\": \"black\"},\n          \"fontSize\": {\"value\": 14},\n          \"fontWeight\": {\"value\": \"bold\"},\n          \"align\": {\"value\": \"center\"},\n          \"baseline\": {\"value\": \"middle\"}\n        },\n        \"update\": {\n          \"x\": {\"scale\": \"xScale\", \"field\": \"x\"},\n          \"y\": {\"scale\": \"yScale\", \"field\": \"y\"},\n          \"text\": {\"field\": \"id\"},\n          \"tooltip\": {\n            \"signal\": \"{''Nodo'': datum.id, ''Comunidad'': datum.comunidad}\"\n          }\n        }\n      }\n    }\n  ],\n  \"config\": {\n    \"view\": {\"stroke\": \"transparent\"},\n    \"axis\": {\"domain\": false, \"grid\": false, \"ticks\": false, \"labels\": false},\n    \"legend\": {\n      \"orient\": \"bottom\",\n      \"title\": \"Comunidad\",\n      \"labelFontSize\": 14,\n      \"titleFontSize\": 14\n    }\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"autosize\": {\n    \"contains\": \"padding\",\n    \"type\": \"fit\"\n  }\n}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.2'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.20250803#4ad6eb9'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

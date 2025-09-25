@@ -1,0 +1,55 @@
+table Regresion
+	lineageTag: 1f11dc91-1a96-4847-8785-ea7632c3e96a
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		lineageTag: e8932c1e-cd64-4ab2-ad14-3c537d943b84
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column x
+		dataType: double
+		lineageTag: 8f476190-43c3-494e-84e5-2eeaf1dcee52
+		summarizeBy: none
+		sourceColumn: x
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column y
+		dataType: double
+		lineageTag: 40774607-7e41-4124-be21-d840b4ae92df
+		summarizeBy: none
+		sourceColumn: y
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Experimento
+		dataType: string
+		lineageTag: 194e0560-ce24-44f9-a16c-f085403209f4
+		summarizeBy: none
+		sourceColumn: Experimento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Regresion = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("C:\Users\Miguel\Desktop\Charla-Deneb\resultados\regresion.xlsx"), null, true),
+				    Sheet1_Sheet = Origen{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Column1", Int64.Type}, {"x", type number}, {"y", type number}, {"Experimento", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

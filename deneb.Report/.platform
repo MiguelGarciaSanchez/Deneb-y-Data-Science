@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "deneb"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d3d407a3-8b69-4045-9d75-b9445e808f67"
+  }
+}

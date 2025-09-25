@@ -1,0 +1,15 @@
+relationship ce9ec1f7-9313-42d5-a065-148716f7280b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Bayes.fecha_generacion
+	toColumn: LocalDateTable_5b98e2ff-e685-44ed-a777-affd8790600b.Date
+
+relationship AutoDetected_10f86bad-c731-499c-8d81-ace7dbe8ef4c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Grafo.Column1
+	toColumn: Bayes.Column1
+
+relationship AutoDetected_e483224f-a10e-4779-b5a4-b871d6707092
+	fromColumn: Regresion.Column1
+	toColumn: Bayes.Column1
+

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "4227968ba4db1dd912bb",
+  "position": {
+    "x": 60.810810810810814,
+    "y": 175.67567567567568,
+    "z": 0,
+    "height": 327.02702702702703,
+    "width": 525.67567567567573
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regresion"
+                    }
+                  },
+                  "Property": "x"
+                }
+              },
+              "queryRef": "Regresion.x",
+              "nativeQueryRef": "x"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regresion"
+                    }
+                  },
+                  "Property": "y"
+                }
+              },
+              "queryRef": "Regresion.y",
+              "nativeQueryRef": "y"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Regresion"
+                    }
+                  },
+                  "Property": "Experimento"
+                }
+              },
+              "queryRef": "Regresion.Experimento",
+              "nativeQueryRef": "Experimento"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "307D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "505D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\"name\": \"dataset\"},\n  \"transform\": [\n  {\"filter\": \"datum.Experimento == ''lineal''\"}\n    ],\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"color\": \"steelblue\",\n        \"opacity\": 0.6,\n        \"size\": 60\n      },\n      \"encoding\": {\n        \"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\":{\"title\": \"Variable Independiente (X)\",\n          \"titleFontSize\": 16}},\n        \"y\": {\"field\": \"y\", \"type\": \"quantitative\", \n        \"axis\": {\"title\": \"Variable Dependiente (Y)\",\n        \"titleFontSize\":16\n        }}\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"line\",\n        \"color\": \"red\",\n        \"strokeWidth\": 3\n      },\n      \"transform\": [\n        {\n          \"regression\": \"y\",\n          \"on\": \"x\",\n          \"method\": \"linear\"\n        }\n      ],\n      \"encoding\": {\n        \"x\": {\"field\": \"x\", \"type\": \"quantitative\"},\n        \"y\": {\n          \"field\": \"y\",\n          \"type\": \"quantitative\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"regression\": \"y\",\n          \"on\": \"x\",\n          \"params\": true\n        },\n        {\"calculate\": \"''R²: ''+format(datum.rSquared, ''.2f'')\", \"as\": \"R2\"}\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"color\": \"firebrick\",\n        \"x\": \"width\",\n        \"align\": \"right\",\n        \"y\": -5,\n        \"fontSize\":16\n      },\n      \"encoding\": {\n        \"text\": {\"type\": \"nominal\", \"field\": \"R2\"}\n      }\n    }\n    \n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "isNewDialogOpen": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.8.1.20250803#4ad6eb9'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
